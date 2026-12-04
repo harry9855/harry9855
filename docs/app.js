@@ -15,13 +15,28 @@ function render() {
   P.focus.forEach((f, i) => { const s = el('span', '', esc(f)); s.style.setProperty('--c', fc[i % 3]); $('#focus').append(s); });
   $('#mailto').href = 'mailto:' + P.email;
 
-  // crew
-  P.cast.forEach((c, i) => {
-    const a = el('article', 'char');
-    a.innerHTML = `<img src="${c.img}" alt="${esc(c.name)} artwork" loading="lazy"/><span class="idx">${String(i + 1).padStart(2, '0')} / ${String(P.cast.length).padStart(2, '0')}</span>
-      <div class="cap"><div class="jp">${esc(c.jp)}</div><div class="nm">${esc(c.name)}</div><div class="ln">${esc(c.line)}</div></div>`;
-    $('#crewTrack').append(a);
+  // at a glance (all facts from the real profile data)
+  const learning = (P.stages.find(s => s.s === 'L') || { items: [] }).items;
+  const core = P.stages.find(s => s.s === 'U')?.items || [];
+  [
+    ['ROLE', '#FF9D00', 'Fresher AI/ML Engineer', 'Open to AI/ML Engineer, Data Scientist and ML / GenAI internship roles.'],
+    ['EDUCATION', '#A78BFA', 'B.Tech ECE · 2022–2026', 'Guru Nanak Dev University · CGPA 8.26 / 10'],
+    ['CAN DO TODAY', '#38BDF8', 'End-to-end ML pipelines', 'Data → SQL/PostgreSQL → EDA & features → scikit-learn / XGBoost → cross-validated results → REST API.'],
+    ['CORE STACK', '#34D399', core.join(' · '), 'Used in real projects, not just courses.'],
+    ['LEARNING NOW', '#FFB52E', learning.join(' · '), 'Going deep on generative and agentic AI, with projects on the roadmap.'],
+    ['HOW I WORK', '#FF4D6D', 'Measure, then claim', 'Every model is checked against a baseline; every number on this site is verifiable.'],
+  ].forEach(([k, c, t, d]) => {
+    const e = el('div', 'card g reveal'); e.style.setProperty('--c', c);
+    e.innerHTML = `<span class="k mono">${k}</span><h3>${esc(t)}</h3><p>${esc(d)}</p>`;
+    $('#glanceGrid').append(e);
   });
+  [['64', '%', 'directional accuracy', 'ARGUS vs 50% coin-flip', '#A78BFA'], ['18', '%', 'lower MAE', 'ARGUS vs naive baseline', '#38BDF8'],
+   ...P.achieve.map(x => { const m = String(x.v).match(/^(\d+)(.*)$/); return [m ? m[1] : x.v, m ? m[2] : '', x.t, x.s, x.c]; })]
+    .forEach(([v, suf, t, s, c]) => {
+      const e = el('div', 'pf reveal'); e.style.setProperty('--c', c);
+      e.innerHTML = `<b class="count" data-to="${v}" data-suffix="${esc(suf)}">0</b><span>${esc(t)}</span><small>${esc(s)}</small>`;
+      $('#proof').append(e);
+    });
 
   // arsenal
   const chip = (t, s, c) => `<span class="chip ${s === 'U' ? '' : s.toLowerCase()}" style="--c:${c}">${esc(t)}</span>`;
@@ -169,8 +184,8 @@ function neural() {
   addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
   const state = { morph: 0, spread: 1 };
   if (window.gsap) {
-    gsap.to(state, { morph: 1, ease: 'none', scrollTrigger: { trigger: '#crew', start: 'top bottom', end: '#telemetry top', scrub: 1.2 } });
-    gsap.to(group.position, { x: 0, ease: 'none', scrollTrigger: { trigger: '#crew', start: 'top bottom', end: 'top top', scrub: 1 } });
+    gsap.to(state, { morph: 1, ease: 'none', scrollTrigger: { trigger: '#glance', start: 'top bottom', end: '#telemetry top', scrub: 1.2 } });
+    gsap.to(group.position, { x: 0, ease: 'none', scrollTrigger: { trigger: '#glance', start: 'top bottom', end: 'top top', scrub: 1 } });
   }
   const clock = new THREE.Clock();
   (function tick() {
@@ -230,15 +245,6 @@ function motion() {
       .from(h.querySelectorAll('h2,p'), { y: 30, opacity: 0, stagger: .08, duration: .7, ease: 'power3.out' }, '<.1')
       .from(h.querySelector('.sec-jp'), { opacity: 0, letterSpacing: '1em', duration: 1 }, '<');
   });
-
-  // crew: pinned horizontal scroll on desktop
-  if (desktop) {
-    const track = $('#crewTrack');
-    const dist = () => track.scrollWidth - innerWidth + 80;
-    g.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '#crew', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-    g.utils.toArray('.char').forEach((c, i) => g.from(c, { y: 80 + (i % 2) * 60, rotate: i % 2 ? 3 : -3, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#crew', start: 'top 70%' }, delay: i * .06 }));
-  }
 
   // generic reveals
   ScrollTrigger.batch('.reveal', { start: 'top 88%', onEnter: b => g.from(b, { y: 50, opacity: 0, rotateX: 8, stagger: .08, duration: .9, ease: 'power3.out', overwrite: true }) });

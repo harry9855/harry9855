@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------ design tokens */
+@theme {
+  --color-ink: #08090d;
+  --color-ink-2: #17121e;
+  --color-ink-3: #211a2b;
+  --color-line: #2a2235;
+  --color-violet: #8b5cf6;
+  --color-violet-2: #a78bfa;
+  --color-cyan: #39d5ff;
+  --color-crimson: #f04438;
+  --color-gold: #f59e0b;
+  --color-cloud: #f4f2fa;
+  --color-steel: #a1a1aa;
+  --color-steel-2: #71717a;
+
+  --font-display: 'Bebas Neue', 'Space Grotesk', Impact, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-jp: 'Noto Sans JP', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------ base */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; background: var(--color-ink); }
+  body {
+    background: var(--color-ink);
+    color: var(--color-cloud);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }
+  img { max-width: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* ------------------------------------------------------------ primitives */
+@layer components {
+  .chapter { position: relative; padding: clamp(80px, 12vh, 140px) clamp(20px, 5vw, 80px); }
+  .wrap { max-width: 1320px; margin-inline: auto; }
+  .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; }
+  .display { font-family: var(--font-display); letter-spacing: .02em; line-height: .88; }
+  .jp { font-family: var(--font-jp); }
+  .panel {
+    position: relative;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-ink-2) 92%, transparent), color-mix(in srgb, var(--color-ink) 88%, transparent));
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+  }
+  /* speed-line texture used behind headings (manga effect) */
+  .speedlines {
+    background-image: repeating-conic-gradient(from 0deg at 50% 50%, rgb(255 255 255 / .05) 0deg 1.2deg, transparent 1.2deg 7deg);
+    mask-image: radial-gradient(circle at 50% 50%, transparent 18%, black 70%);
+  }
+  .halftone {
+    background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.4px);
+    background-size: 7px 7px;
+  }
+  .grain::after {
+    content: ''; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .stroke-text { -webkit-text-stroke: 1.5px currentColor; color: transparent; }
+}
+
+/* cursor-reveal mask layers: driven by CSS variables written from JS (no React re-renders) */
+.reveal-layer {
+  position: absolute; inset: 0;
+  -webkit-mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), #000 0%, #000 52%, rgb(0 0 0 / .55) 70%, transparent 100%);
+          mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), #000 0%, #000 52%, rgb(0 0 0 / .55) 70%, transparent 100%);
+  will-change: mask-image, opacity;
+}
+
+@keyframes drift { from { transform: translate3d(-4%, 0, 0); } to { transform: translate3d(4%, 0, 0); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+
+/* hero type + artwork feathering */
+.art-feather {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to top, transparent 0%, #000 24%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to top, transparent 0%, #000 24%);
+  mask-composite: intersect;
+}
+@media (max-width: 767px) {
+  .art-feather {
+    -webkit-mask-image: linear-gradient(to top, transparent 8%, #000 60%);
+    mask-image: linear-gradient(to top, transparent 8%, #000 60%);
+  }
+}
