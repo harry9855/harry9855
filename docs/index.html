@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hardik Jain — AI/ML Engineer · Generative & Agentic AI</title>
+<meta name="description" content="Hardik Jain — fresher AI/ML engineer focused on generative and agentic AI. Projects, skills and live GitHub telemetry." />
+<meta property="og:title" content="Hardik Jain — AI/ML Engineer" />
+<meta property="og:description" content="Generative & agentic AI · ML · data. Interactive portfolio." />
+<meta property="og:image" content="art/hero_bg.jpg" />
+<meta name="theme-color" content="#080B14" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+
+<!-- boot loader -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-kanji">起動</div>
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-txt mono">INITIALISING NEURAL INTERFACE…</div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="nav-logo mono" href="#top">HJ<span>//</span>AI</a>
+  <div class="nav-links mono">
+    <a href="#crew">01 Crew</a><a href="#arsenal">02 Arsenal</a><a href="#argus">03 ARGUS</a>
+    <a href="#work">04 Work</a><a href="#roadmap">05 Roadmap</a><a href="#telemetry">06 Data</a>
+    <a href="#lab">07 Lab</a><a href="#contact" class="nav-cta">Contact</a>
+  </div>
+  <div class="progress"><span></span></div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-art" style="--img:url(art/hero_bg.jpg)"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="kicker mono"><i></i>// PROFILE.INIT <span class="jp">ハーディク・ジェイン</span></div>
+        <h1 class="name"><span class="w1" data-split>HARDIK</span> <span class="w2" data-split>JAIN</span></h1>
+        <div class="role mono"><span id="typed"></span><b class="caret"></b></div>
+        <p class="intro" id="intro"></p>
+        <div class="edu mono" id="edu"></div>
+        <div class="focus" id="focus"></div>
+        <div class="ctas">
+          <a class="btn primary magnetic" href="#argus">View flagship project</a>
+          <a class="btn ghost magnetic" id="mailto">Email me</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <div class="photo-frame tilt">
+          <img src="art/me.jpg" alt="Hardik Jain" />
+          <div class="scanline"></div>
+          <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
+        </div>
+        <div class="status mono"><i></i>OPEN TO AI/ML ROLES · INTERNSHIPS</div>
+      </div>
+    </div>
+    <div class="scroll-hint mono">SCROLL <span></span></div>
+  </section>
+
+  <!-- 01 CREW -->
+  <section class="crew" id="crew">
+    <header class="sec-head"><span class="num">01</span><div><h2>THE CREW</h2><p>Characters whose mindset I train with</p></div><span class="sec-jp">仲間</span></header>
+    <div class="crew-track-wrap"><div class="crew-track" id="crewTrack"></div></div>
+  </section>
+
+  <!-- 02 ARSENAL -->
+  <section id="arsenal">
+    <header class="sec-head"><span class="num">02</span><div><h2>TECH ARSENAL</h2><p>Tooling by status, not by percentage</p></div><span class="sec-jp">武器庫</span></header>
+    <div class="legend mono"><span class="lg u">IN USE</span><span class="lg l">LEARNING</span><span class="lg p">NEXT</span></div>
+    <div class="arsenal-grid" id="arsenalGrid"></div>
+  </section>
+
+  <!-- 03 ARGUS -->
+  <section id="argus" class="argus">
+    <header class="sec-head"><span class="num">03</span><div><h2>FEATURED BUILD</h2><p>The project I would walk you through first</p></div><span class="sec-jp">主作</span></header>
+    <div class="argus-layout">
+      <div class="argus-art" style="--img:url(art/argus_bg.jpg)"><span class="vjp">アーガス</span></div>
+      <div class="argus-body">
+        <div class="kicker mono"><i></i>CASE STUDY 01 · AI/ML · FORECASTING · LLM</div>
+        <h3 class="argus-title">ARGUS</h3>
+        <p class="argus-sub" id="argusSub"></p>
+        <div class="two">
+          <div><h4 class="mono">PROBLEM</h4><p id="argusProblem"></p></div>
+          <div><h4 class="mono">WHAT I BUILT</h4><ul id="argusPoints"></ul></div>
+        </div>
+        <h4 class="mono">ARCHITECTURE · DATA → MODEL → INSIGHT</h4>
+        <div class="pipeline" id="pipeline"></div>
+        <div class="eval-row">
+          <div class="eval card">
+            <h4 class="mono">EVALUATION · VS. REFERENCE</h4>
+            <div class="bar-group">
+              <span class="bl mono">DIRECTIONAL ACCURACY</span>
+              <div class="brow"><span>coin-flip reference</span><div class="track"><i style="--w:50%;--c:#475569"></i></div><b>50%</b></div>
+              <div class="brow"><span>ARGUS model</span><div class="track"><i style="--w:64%;--c:#A78BFA"></i></div><b>64%</b></div>
+            </div>
+            <div class="bar-group">
+              <span class="bl mono">MAE · BASELINE = 100 (LOWER IS BETTER)</span>
+              <div class="brow"><span>naive baseline</span><div class="track"><i style="--w:100%;--c:#475569"></i></div><b>100</b></div>
+              <div class="brow"><span>ARGUS model</span><div class="track"><i style="--w:82%;--c:#38BDF8"></i></div><b>82</b></div>
+            </div>
+          </div>
+          <div class="metric card"><b class="count" data-to="15" data-suffix="+">0</b><span>features built</span></div>
+          <div class="metric card"><b class="count" data-to="20" data-suffix="+">0</b><span>REST endpoints</span></div>
+        </div>
+        <div class="chips" id="argusStack"></div>
+        <a class="btn primary magnetic" id="argusLink" target="_blank" rel="noopener">Open the ARGUS repository →</a>
+        <p class="note">Results from my own held-out evaluation; references are a coin-flip guess and a naive baseline.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 WORK -->
+  <section id="work">
+    <header class="sec-head"><span class="num">04</span><div><h2>ENGINEERING WORK</h2><p>Backend systems and C++ projects</p></div><span class="sec-jp">工房</span></header>
+    <div class="work-grid">
+      <article class="challan card tilt" style="--img:url(art/challan_bg.jpg)">
+        <div class="kicker mono red"><i></i>BACKEND · SECONDARY BUILD</div>
+        <h3>Challan Refund</h3>
+        <p id="challanSub"></p>
+        <div class="mods mono" id="mods"></div>
+        <ul id="challanPoints"></ul>
+        <div class="chips" id="challanStack"></div>
+        <div class="badge mono">IN DEVELOPMENT · PRIVATE REPO</div>
+      </article>
+      <div class="cpp-col" id="cpp"></div>
+    </div>
+  </section>
+
+  <!-- 05 ROADMAP -->
+  <section id="roadmap" class="roadmap">
+    <div class="sec-bg" style="--img:url(art/roadmap_bg.jpg)"></div>
+    <header class="sec-head"><span class="num">05</span><div><h2>BUILD ROADMAP</h2><p>Major GenAI &amp; agentic projects I am building next. Each gets a repo and real results once built.</p></div><span class="sec-jp">計画</span></header>
+    <div class="road-grid" id="roadGrid"></div>
+  </section>
+
+  <!-- 06 TELEMETRY -->
+  <section id="telemetry">
+    <header class="sec-head"><span class="num">06</span><div><h2>TELEMETRY</h2><p id="telSub">Real GitHub data</p></div><span class="sec-jp">観測</span></header>
+    <div class="tiles" id="tiles"></div>
+    <div class="card heat-card"><h4 class="mono">CONTRIBUTION HEATMAP · 12 MONTHS</h4><div class="heat" id="heat"></div></div>
+    <div class="tel-row">
+      <div class="card"><h4 class="mono">MONTHLY CONTRIBUTIONS</h4><svg id="lineChart" viewBox="0 0 560 220" role="img" aria-label="Monthly contributions"></svg></div>
+      <div class="card"><h4 class="mono">CODE VOLUME BY LANGUAGE <small>notebooks excluded</small></h4><div id="codeBars"></div></div>
+    </div>
+  </section>
+
+  <!-- 07 LAB -->
+  <section id="lab" class="lab">
+    <header class="sec-head"><span class="num">07</span><div><h2>RESEARCH LAB</h2><p>How I learn, and the path ahead</p></div><span class="sec-jp">研究室</span></header>
+    <div class="lab-layout">
+      <div class="lab-art" style="--img:url(art/lab_bg.jpg)"></div>
+      <div>
+        <div class="method" id="method"></div>
+        <div class="stages" id="stages"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 RECORD -->
+  <section id="record">
+    <header class="sec-head"><span class="num">08</span><div><h2>TRACK RECORD</h2><p>Verified, not inflated</p></div><span class="sec-jp">戦績</span></header>
+    <div class="ach" id="ach"></div>
+  </section>
+
+  <!-- 09 CONTACT -->
+  <section id="contact" class="contact" style="--img:url(art/contact_bg.jpg)">
+    <div class="contact-inner">
+      <div class="kicker mono green"><i></i>OPEN CHANNEL // 通信</div>
+      <h2 class="big">Let's build something<br/><em>that ships.</em></h2>
+      <a class="email mono" id="emailBig"></a>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">Built by Hardik Jain · three.js · GSAP · data from the GitHub API · anime artwork belongs to its original creators (fan tribute)</footer>
+
+<script src="data.js?v=6"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="app.js?v=6"></script>
+</body>
+</html>

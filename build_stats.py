@@ -25,7 +25,16 @@ def collect():
         n = re.match(r'([\d,]+) contribution', m.group(2))
         if m.group(1) in cells and n: cells[m.group(1)][2] = int(n.group(1).replace(',', ''))
     repos = json.loads(get(f'https://api.github.com/users/{USER}/repos?per_page=100&type=owner'))
-    return summarise(sorted(cells.values()), repos)
+    code = collections.Counter()
+    for r in repos:
+        if r.get('fork'): continue
+        try:
+            for lang, n in json.loads(get(r['languages_url'])).items(): code[lang] += n
+        except Exception:
+            pass
+    S = summarise(sorted(cells.values()), repos)
+    S['code'] = code.most_common()
+    return S
 
 def summarise(days, repos):
     own = [r for r in repos if not r.get('fork')]
@@ -35,14 +44,14 @@ def summarise(days, repos):
     for _, _, c in days: cur = cur + 1 if c else 0; best = max(best, cur)
     langs = collections.Counter((r.get('language') or 'Other') for r in own)
     years = collections.Counter(r['created_at'][:4] for r in own)
-    recent = [(r['name'].strip('-'), r['pushed_at'][:10]) for r in sorted(own, key=lambda r: r['pushed_at'], reverse=True)[:5]]
+    recent = [(r['name'].strip('-'), r['pushed_at'][:10]) for r in sorted([r for r in own if r['name'].lower() != USER], key=lambda r: r['pushed_at'], reverse=True)[:5]]
     return dict(days=days, monthly=monthly, langs=langs.most_common(), years=sorted(years.items()),
                 total=sum(c for *_, c in days), active=sum(1 for *_, c in days if c), best_streak=best,
                 repos=len(own), recent=recent, synced=datetime.date.today().isoformat())
 
-LEVEL = ['#1A1610', '#5A4210', '#9C7414', '#E0A81E', '#FFD54A']
+LEVEL = ['#151C30', '#3B2A7E', '#7A55E8', '#E08A12', '#FFB52E']
 LANGC = {'C++': OR, 'HTML': RED, 'Python': CY, 'Jupyter Notebook': VI, 'PowerShell': VI2, 'CSS': CY2,
-         'Java': RED2, 'Other': '#5A5040'}
+         'Java': RED2, 'Other': '#475569'}
 MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 def tile(x, y, w, h, value, label, sub, color, i, vs=46):
@@ -150,6 +159,23 @@ def activity(x, y, w, recent, synced, fs=14, rowh=34, namew=300):
         out += text(x + namew + bw + 12, yy + fs * .9, 'today' if a == 0 else f'{a}d ago', fs, T1, 700, 'm')
     return out
 
+def codebars(x, y, w, code, fs=14, rowh=30, namew=150, top=6):
+    tot = sum(n for _, n in code) or 1
+    out = ''
+    rest = sum(n for _, n in code[top:])
+    rows = code[:top] + ([('Other', rest)] if rest else [])
+    mx = rows[0][1] if rows else 1
+    bw = w - namew - 70
+    for i, (lang, n) in enumerate(rows):
+        yy = y + i * rowh
+        c = LANGC.get(lang, T3)
+        out += text(x, yy + fs * .9, lang.replace('Jupyter Notebook', 'Jupyter'), fs, T2)
+        out += f'<rect x="{x+namew}" y="{yy+2}" width="{bw}" height="{min(rowh-12, 20)}" rx="4" fill="{LINE}"/>'
+        out += (f'<rect x="{x+namew}" y="{yy+2}" width="{max(bw*n/mx, 4):.0f}" height="{min(rowh-12, 20)}" rx="4" fill="{c}" fill-opacity=".85" class="grow" style="transform-origin:left;animation-name:growx;animation-delay:{i*.1:.1f}s">'
+                f'<title>{lang}: {n:,} bytes</title></rect>')
+        out += text(x + namew + bw + 10, yy + fs * .9, f'{100*n/tot:.0f}%', fs, T1, 700, 'm')
+    return out
+
 def caption(x, y, t, color=CY, size=14):
     return text(x, y, t, size, color, 700, 'm', ls=2)
 
@@ -175,9 +201,13 @@ def desktop(S):
     b += panel(966, y2, 190, 260, CY) + caption(990, y2 + 36, 'REPOS / YEAR', CY)
     b += bars(990, y2 + 70, 150, 150, S['years'], 13)
     y3 = 780
-    b += panel(44, y3, W - 88, 250, OK) + caption(70, y3 + 36, 'PROJECT ACTIVITY · MOST RECENT PUSHES', OK)
-    b += text(W - 70, y3 + 36, 'bar = recency (full = pushed today)', 13, T3, 400, 'm', 'end')
-    b += activity(70, y3 + 64, W - 140, S['recent'], S['synced'], 16, 34, 420)
+    hw = (W - 88 - 20) / 2
+    b += panel(44, y3, hw, 250, OK) + caption(70, y3 + 36, 'RECENT PUSHES', OK)
+    b += text(44 + hw - 24, y3 + 36, 'full bar = today', 13, T3, 400, 'm', 'end')
+    b += activity(70, y3 + 64, hw - 50, S['recent'], S['synced'], 15, 34, 230)
+    b += panel(64 + hw, y3, hw, 250, VI) + caption(90 + hw, y3 + 36, 'CODE VOLUME BY LANGUAGE', VI2)
+    b += text(W - 68, y3 + 36, 'bytes · notebooks excluded', 13, T3, 400, 'm', 'end')
+    b += codebars(90 + hw, y3 + 64, hw - 50, [c for c in S.get('code', []) if c[0] != 'Jupyter Notebook'], 15, 25, 140, 6)
     b += text(44, H - 14, 'Language = primary language GitHub assigns each repository (count of repos, not lines of code).', 12, T3, 400)
     return frame(W, H, b, CY, VI, DEFS)
 
@@ -210,7 +240,10 @@ def mobile(S):
     y += 314
     b += panel(24, y, W - 48, 470, OK) + caption(50, y + 44, 'RECENT PUSHES', OK, 18)
     b += activity(50, y + 80, W - 100, S['recent'], S['synced'], 20, 64, 0)
-    return frame(W, y + 500, b, CY, VI, DEFS)
+    y += 494
+    b += panel(24, y, W - 48, 330, VI) + caption(50, y + 44, 'CODE VOLUME · LANGUAGE', VI2, 18) + text(W - 50, y + 44, 'no notebooks', 18, T3, 400, 'm', 'end')
+    b += codebars(50, y + 80, W - 100, [c for c in S.get('code', []) if c[0] != 'Jupyter Notebook'], 20, 34, 150, 6)
+    return frame(W, y + 360, b, CY, VI, DEFS)
 
 if __name__ == '__main__':
     cache = os.path.join(HERE, 'stats.json')

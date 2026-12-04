@@ -5,7 +5,14 @@
   <img src="assets/hero.svg" width="100%" alt="Hardik Jain — fresher AI/ML engineer focused on generative and agentic AI, open to internships and entry-level roles" />
 </picture>
 
-<a href="https://github.com/harry9855"><img src="https://img.shields.io/badge/GitHub-harry9855-16130D?style=for-the-badge&labelColor=16130D&logo=github&logoColor=white" alt="GitHub" /></a> <a href="https://www.linkedin.com/in/hardik-jain-1050hj/"><img src="https://img.shields.io/badge/LinkedIn-Hardik%20Jain-0A66C2?style=for-the-badge&labelColor=16130D&logo=linkedin&logoColor=white" alt="LinkedIn" /></a> <a href="mailto:hardikjain9855@gmail.com"><img src="https://img.shields.io/badge/Email-hardikjain9855-F5B800?style=for-the-badge&labelColor=16130D&logo=gmail&logoColor=white" alt="Email" /></a> <a href="https://www.kaggle.com/hardikjain9855"><img src="https://img.shields.io/badge/Kaggle-hardikjain9855-20BEFF?style=for-the-badge&labelColor=16130D&logo=kaggle&logoColor=white" alt="Kaggle" /></a>
+<a href="https://harry9855.github.io/harry9855/"><img src="https://img.shields.io/badge/%E2%96%B6%20LAUNCH%20INTERACTIVE%203D%20PORTFOLIO-FF9D00?style=for-the-badge&labelColor=8B5CF6&logo=threedotjs&logoColor=white" alt="Launch the interactive 3D portfolio (three.js + GSAP)" height="36" /></a>
+
+<picture>
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/harry9855/harry9855/main/assets/m_reel.svg" />
+  <img src="assets/reel.svg" width="100%" alt="Animated reel of anime characters that inspire my work: Minato, Itachi, Zoro, Luffy, Kakashi, Goku, Shanks, Madara" />
+</picture>
+
+<a href="https://github.com/harry9855"><img src="https://img.shields.io/badge/GitHub-harry9855-0D1220?style=for-the-badge&labelColor=1E293B&logo=github&logoColor=white" alt="GitHub" /></a> <a href="https://www.linkedin.com/in/hardik-jain-1050hj/"><img src="https://img.shields.io/badge/LinkedIn-Hardik%20Jain-0A66C2?style=for-the-badge&labelColor=1E293B&logo=linkedin&logoColor=white" alt="LinkedIn" /></a> <a href="mailto:hardikjain9855@gmail.com"><img src="https://img.shields.io/badge/Email-hardikjain9855-FF9D00?style=for-the-badge&labelColor=1E293B&logo=gmail&logoColor=white" alt="Email" /></a> <a href="https://www.kaggle.com/hardikjain9855"><img src="https://img.shields.io/badge/Kaggle-hardikjain9855-20BEFF?style=for-the-badge&labelColor=1E293B&logo=kaggle&logoColor=white" alt="Kaggle" /></a>
 
 <br/>
 
@@ -50,7 +57,7 @@
 </picture>
 </a>
 
-<a href="https://github.com/harry9855/Argus-AI-Based-Stock-Market-Forecasting-and-Intelligence-System"><img src="https://img.shields.io/badge/VIEW%20REPOSITORY-ARGUS%20%E2%86%92-C8862E?style=for-the-badge&labelColor=0E0C09&logo=github&logoColor=white" alt="View the ARGUS repository" /></a>
+<a href="https://github.com/harry9855/Argus-AI-Based-Stock-Market-Forecasting-and-Intelligence-System"><img src="https://img.shields.io/badge/VIEW%20REPOSITORY-ARGUS%20%E2%86%92-8B5CF6?style=for-the-badge&labelColor=0D1220&logo=github&logoColor=white" alt="View the ARGUS repository" /></a>
 
 <br/>
 
@@ -93,7 +100,7 @@
 
 <img src="https://raw.githubusercontent.com/harry9855/harry9855/output/snake.svg" width="100%" alt="Contribution graph being eaten by a snake" />
 
-<img src="https://streak-stats.demolab.com?user=harry9855&theme=transparent&hide_border=true&background=0E0C09&ring=F5B800&fire=FFD54A&currStreakNum=FFF8E7&sideNums=FFF8E7&currStreakLabel=FFD54A&sideLabels=E3A857&dates=A89E8A&stroke=3A3122" width="495" alt="Contribution streak" />
+<img src="https://streak-stats.demolab.com?user=harry9855&theme=transparent&hide_border=true&background=0D1220&ring=FF9D00&fire=FF9D00&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=FFB52E&sideLabels=A78BFA&dates=94A3B8&stroke=1E293B" width="495" alt="Contribution streak" />
 
 <picture>
   <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/harry9855/harry9855/main/assets/m_div6.svg" />
@@ -128,10 +135,10 @@
 </a>
 
 <p>
-<a href="https://github.com/harry9855"><img src="https://img.shields.io/badge/GitHub-harry9855-C8862E?style=for-the-badge&labelColor=0E0C09&logo=github&logoColor=white" height="36" alt="GitHub" /></a>&nbsp;
-<a href="https://www.linkedin.com/in/hardik-jain-1050hj/"><img src="https://img.shields.io/badge/LinkedIn-Hardik%20Jain-0A66C2?style=for-the-badge&labelColor=0E0C09&logo=linkedin&logoColor=white" height="36" alt="LinkedIn" /></a>&nbsp;
-<a href="mailto:hardikjain9855@gmail.com"><img src="https://img.shields.io/badge/Email-hardikjain9855-F5B800?style=for-the-badge&labelColor=0E0C09&logo=gmail&logoColor=white" height="36" alt="Email" /></a>&nbsp;
-<a href="https://www.kaggle.com/hardikjain9855"><img src="https://img.shields.io/badge/Kaggle-hardikjain9855-20BEFF?style=for-the-badge&labelColor=0E0C09&logo=kaggle&logoColor=white" height="36" alt="Kaggle" /></a>
+<a href="https://github.com/harry9855"><img src="https://img.shields.io/badge/GitHub-harry9855-8B5CF6?style=for-the-badge&labelColor=0D1220&logo=github&logoColor=white" height="36" alt="GitHub" /></a>&nbsp;
+<a href="https://www.linkedin.com/in/hardik-jain-1050hj/"><img src="https://img.shields.io/badge/LinkedIn-Hardik%20Jain-0A66C2?style=for-the-badge&labelColor=0D1220&logo=linkedin&logoColor=white" height="36" alt="LinkedIn" /></a>&nbsp;
+<a href="mailto:hardikjain9855@gmail.com"><img src="https://img.shields.io/badge/Email-hardikjain9855-FF9D00?style=for-the-badge&labelColor=0D1220&logo=gmail&logoColor=white" height="36" alt="Email" /></a>&nbsp;
+<a href="https://www.kaggle.com/hardikjain9855"><img src="https://img.shields.io/badge/Kaggle-hardikjain9855-20BEFF?style=for-the-badge&labelColor=0D1220&logo=kaggle&logoColor=white" height="36" alt="Kaggle" /></a>
 </p>
 
 <sub>Charts are generated from public GitHub data and refreshed daily. Anime artwork belongs to its original artists and studios, recoloured here as fan tribute; no ownership is claimed.</sub>

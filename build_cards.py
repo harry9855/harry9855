@@ -294,8 +294,8 @@ def flow(x, y, w, nodes, m=False):
 def eval_panel(x, y, w, fs=14, big=False):
     """Model comparison built only from documented results. References:
     50% = coin-flip direction guess; MAE indexed so the naive baseline = 100."""
-    rows = [('DIRECTIONAL ACCURACY', [('coin-flip reference', 50, '#5A5040', '50%'), ('ARGUS model', 64, VI2, '64%')], 100),
-            ('MAE · baseline = 100 (lower is better)', [('naive baseline', 100, '#5A5040', '100'), ('ARGUS model', 82, CY, '82')], 100)]
+    rows = [('DIRECTIONAL ACCURACY', [('coin-flip reference', 50, '#475569', '50%'), ('ARGUS model', 64, VI2, '64%')], 100),
+            ('MAE · baseline = 100 (lower is better)', [('naive baseline', 100, '#475569', '100'), ('ARGUS model', 82, CY, '82')], 100)]
     lw = 190 if not big else 0
     bh = 22 if not big else 26
     out = text(x + 24, y + 36, 'EVALUATION · vs. REFERENCE', fs, VI2, 700, 'm', ls=2)
