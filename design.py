@@ -3,14 +3,14 @@ import io, base64
 from PIL import Image, ImageFilter, ImageOps
 
 # ---- palette (anime-cyberpunk research lab)
-BG0, BG1, BG2 = '#080B14', '#0D1220', '#111827'
-LINE, LINE2 = '#1E293B', '#2A3550'
-OR, OR2 = '#FF9D00', '#FFB52E'
-RED, RED2 = '#FF4D6D', '#E83E5B'
-VI, VI2 = '#8B5CF6', '#A78BFA'
-CY, CY2 = '#38BDF8', '#22D3EE'
-OK = '#34D399'
-T1, T2, T3 = '#F8FAFC', '#CBD5E1', '#94A3B8'
+BG0, BG1, BG2 = '#070605', '#0E0C09', '#16130D'
+LINE, LINE2 = '#251F15', '#3A3122'
+OR, OR2 = '#F5B800', '#FFD54A'
+RED, RED2 = '#E5484D', '#C8423C'
+VI, VI2 = '#C8862E', '#E3A857'
+CY, CY2 = '#FFE7A3', '#F2CF73'
+OK = '#B5C96A'
+T1, T2, T3 = '#FFF8E7', '#E8DDC6', '#A89E8A'
 SANS = "'Segoe UI','Inter','Helvetica Neue',Ubuntu,Arial,sans-serif"
 MONO = "'JetBrains Mono','Cascadia Code','Fira Code',Consolas,monospace"
 JP = "'Yu Gothic','Meiryo','Hiragino Sans','Noto Sans CJK JP',sans-serif"
@@ -38,10 +38,10 @@ def grade(im, stops):
                     lut.append(round(_hex(ca)[ch] * (1 - t) + _hex(cb)[ch] * t)); break
     return Image.merge('RGB', [g.point(lut[i*256:(i+1)*256]) for i in range(3)])
 
-RAMP_VIOLET = [(0, BG0), (.35, '#24124F'), (.62, VI), (.84, OR), (1, '#FFE9C2')]
-RAMP_CYAN = [(0, BG0), (.35, '#0E2A4A'), (.62, '#5B4BD8'), (.82, CY), (1, '#E6FBFF')]
-RAMP_RED = [(0, BG0), (.35, '#3B0D1F'), (.62, RED2), (.84, OR), (1, '#FFF1D6')]
-RAMP_ORANGE = [(0, BG0), (.4, '#3A1D05'), (.7, OR), (1, '#FFF1D6')]
+RAMP_VIOLET = [(0, BG0), (.35, '#3A2808'), (.62, '#A8740F'), (.84, OR2), (1, '#FFF6D8')]
+RAMP_CYAN = [(0, BG0), (.35, '#2E220C'), (.62, '#8C6A2A'), (.82, CY2), (1, '#FFFBEA')]
+RAMP_RED = [(0, BG0), (.35, '#3A120C'), (.62, '#9E3A22'), (.84, OR), (1, '#FFF1D6')]
+RAMP_ORANGE = [(0, BG0), (.4, '#3A2A06'), (.7, OR), (1, '#FFF6D8')]
 
 def fit(im, w, h, cx=.5, cy=.3):
     r = max(w / im.width, h / im.height)

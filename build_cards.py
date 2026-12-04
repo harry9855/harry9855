@@ -23,14 +23,15 @@ EDU = 'B.Tech ECE · Guru Nanak Dev University · 2022–2026 · CGPA 8.26'
 FOCUS = [('Generative AI', CY), ('Agentic AI', VI2), ('Machine Learning', OR2)]
 
 ARSENAL = [  # (panel, kanji, colour, [(item, U|L|P)])  U = used in a project, L = learning, P = next
+    ('Machine Learning', '学習', VI2, [('scikit-learn', 'U'), ('XGBoost', 'U'), ('LightGBM', 'U'), ('Regression', 'U'), ('Classification', 'U'), ('Feature engineering', 'U'), ('Cross-validation', 'U')]),
+    ('Data & Analytics', '分析', OR, [('Python', 'U'), ('SQL', 'U'), ('Pandas', 'U'), ('NumPy', 'U'), ('Matplotlib', 'U'), ('Seaborn', 'U'), ('Jupyter', 'U'), ('EDA', 'U'), ('PySpark', 'P')]),
     ('GenAI & LLMs', '生成', CY, [('Local LLMs (Ollama)', 'U'), ('Prompt engineering', 'U'), ('LangChain', 'L'), ('Hugging Face', 'L'), ('OpenAI / Claude APIs', 'L'), ('LlamaIndex', 'P')]),
+    ('Deep Learning', '深層', RED2, [('PyTorch', 'L'), ('Transformers', 'L'), ('CNNs', 'L'), ('LoRA / PEFT', 'P'), ('YOLO', 'P')]),
     ('Agentic AI', '代理', VI, [('Tool calling', 'L'), ('LangGraph', 'L'), ('MCP servers', 'P'), ('Multi-agent', 'P'), ('CrewAI', 'P'), ('Agent evals', 'P')]),
     ('RAG & Vectors', '検索', CY2, [('Embeddings', 'L'), ('FAISS', 'L'), ('ChromaDB', 'P'), ('pgvector', 'P'), ('Hybrid search', 'P'), ('RAGAS', 'P')]),
-    ('Machine Learning', '学習', VI2, [('scikit-learn', 'U'), ('XGBoost', 'U'), ('LightGBM', 'U'), ('Regression', 'U'), ('Classification', 'U'), ('Cross-validation', 'U')]),
-    ('Deep Learning', '深層', RED2, [('PyTorch', 'L'), ('Transformers', 'L'), ('CNNs', 'L'), ('LoRA / PEFT', 'P'), ('YOLO', 'P')]),
-    ('Data & Analytics', '分析', OR, [('Python', 'U'), ('SQL', 'U'), ('Pandas', 'U'), ('NumPy', 'U'), ('Matplotlib', 'U'), ('EDA', 'U'), ('PySpark', 'P')]),
-    ('MLOps & Deploy', '運用', OK, [('Docker', 'U'), ('FastAPI', 'L'), ('GitHub Actions', 'L'), ('MLflow', 'P'), ('DVC', 'P'), ('AWS', 'P')]),
-    ('Engineering', '工学', RED, [('Java', 'U'), ('Spring Boot', 'U'), ('C++', 'U'), ('PostgreSQL', 'U'), ('Redis', 'U'), ('Git', 'U')]),
+    ('Backend & Engineering', '工学', RED, [('Java', 'U'), ('Spring Boot', 'U'), ('C++', 'U'), ('REST APIs', 'U'), ('PostgreSQL', 'U'), ('Redis', 'U'), ('Git', 'U'), ('Linux', 'U')]),
+    ('MLOps & Deploy', '運用', OK, [('Docker', 'U'), ('FastAPI', 'L'), ('GitHub Actions', 'L'), ('Streamlit', 'P'), ('MLflow', 'P'), ('DVC', 'P'), ('AWS', 'P')]),
+    ('CS & Math Core', '基礎', OR2, [('DSA', 'U'), ('OOP', 'U'), ('DBMS', 'U'), ('Statistics', 'U'), ('Probability', 'U'), ('Linear algebra', 'L'), ('OS & Networks', 'L')]),
 ]
 
 ROADMAP = [  # planned projects -- shown as PLANNED until built; update status as you ship them
@@ -293,8 +294,8 @@ def flow(x, y, w, nodes, m=False):
 def eval_panel(x, y, w, fs=14, big=False):
     """Model comparison built only from documented results. References:
     50% = coin-flip direction guess; MAE indexed so the naive baseline = 100."""
-    rows = [('DIRECTIONAL ACCURACY', [('coin-flip reference', 50, '#475569', '50%'), ('ARGUS model', 64, VI2, '64%')], 100),
-            ('MAE · baseline = 100 (lower is better)', [('naive baseline', 100, '#475569', '100'), ('ARGUS model', 82, CY, '82')], 100)]
+    rows = [('DIRECTIONAL ACCURACY', [('coin-flip reference', 50, '#5A5040', '50%'), ('ARGUS model', 64, VI2, '64%')], 100),
+            ('MAE · baseline = 100 (lower is better)', [('naive baseline', 100, '#5A5040', '100'), ('ARGUS model', 82, CY, '82')], 100)]
     lw = 190 if not big else 0
     bh = 22 if not big else 26
     out = text(x + 24, y + 36, 'EVALUATION · vs. REFERENCE', fs, VI2, 700, 'm', ls=2)

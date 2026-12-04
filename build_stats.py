@@ -40,9 +40,9 @@ def summarise(days, repos):
                 total=sum(c for *_, c in days), active=sum(1 for *_, c in days if c), best_streak=best,
                 repos=len(own), recent=recent, synced=datetime.date.today().isoformat())
 
-LEVEL = ['#151C30', '#3B2A7E', '#7A55E8', '#E08A12', '#FFB52E']
+LEVEL = ['#1A1610', '#5A4210', '#9C7414', '#E0A81E', '#FFD54A']
 LANGC = {'C++': OR, 'HTML': RED, 'Python': CY, 'Jupyter Notebook': VI, 'PowerShell': VI2, 'CSS': CY2,
-         'Java': RED2, 'Other': '#475569'}
+         'Java': RED2, 'Other': '#5A5040'}
 MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 def tile(x, y, w, h, value, label, sub, color, i, vs=46):
