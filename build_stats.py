@@ -10,11 +10,17 @@ USER = 'harry9855'
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'assets')
 
-def get(url):
-    h = {'User-Agent': 'profile-telemetry'}
+def get(url, tries=3):
+    h = {'User-Agent': 'Mozilla/5.0 (profile-telemetry)'}
     if os.environ.get('GITHUB_TOKEN') and 'api.github.com' in url:
         h['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
-    return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30).read().decode()
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30).read().decode()
+        except Exception as e:
+            print(f'fetch failed ({i + 1}/{tries}) {url}: {e}', file=sys.stderr)
+            if i == tries - 1: raise
+            import time; time.sleep(5 * (i + 1))
 
 def collect():
     html = get(f'https://github.com/users/{USER}/contributions')
@@ -248,7 +254,14 @@ def mobile(S):
 if __name__ == '__main__':
     cache = os.path.join(HERE, 'stats.json')
     if '--live' in sys.argv:
-        S = collect(); json.dump(S, open(cache, 'w'), indent=1)
+        try:
+            S = collect()
+            if not S['days']: raise RuntimeError('contribution graph returned no days (page markup changed?)')
+            json.dump(S, open(cache, 'w'), indent=1)
+        except Exception as e:
+            # keep the profile intact: re-render from the last good stats.json instead of failing the run
+            print(f'::warning::live refresh failed, using cached stats.json: {e}')
+            S = json.load(open(cache)); S['monthly'] = collections.OrderedDict(S['monthly'])
     else:
         S = json.load(open(cache)); S.setdefault('synced', datetime.date.today().isoformat())
         S['monthly'] = collections.OrderedDict(S['monthly'])
